@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// 用法：pnpm new post "标题"   → 生成文章草稿
-//       pnpm new dialogue "标题" → 生成问答草稿
-//       pnpm new wechat "标题" → 生成公众号草稿
+// 用法：pnpm new post "标题"   → 生成可预览文章
+//       pnpm new dialogue "标题" → 生成可预览问答
+//       pnpm new wechat "标题" → 生成可预览公众号文章
 import { writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -48,7 +48,7 @@ title: "${title}"
 description: ""
 pubDate: ${timestamp}
 tags: []
-draft: true
+draft: false
 topic: ""
 model: ""
 ---
@@ -58,7 +58,7 @@ title: "${title}"
 description: ""
 pubDate: ${timestamp}
 tags: []
-draft: true
+draft: false
 ---
 `
 
@@ -80,4 +80,4 @@ const body =
     : '\n在这里写正文。\n'
 
 writeFileSync(filePath, frontmatter + body)
-console.log(`已创建：${filePath}\n下一步：编辑内容，发布时把 draft 改为 false。`)
+console.log(`已创建：${filePath}\n下一步：编辑内容；如暂不希望出现在列表、RSS 与构建页面，把 draft 改为 true。`)

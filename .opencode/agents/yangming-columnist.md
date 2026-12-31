@@ -159,7 +159,7 @@ permissions:
 
 ## 4. 研究留痕（写入工作稿与研究档案）
 
-- 每篇在 `src/content/yangming/research/NN-主题短名.sources.md` 建立**研究档案**：待核查清单、实际使用的检索词与日期、来源标题/URL/权威等级、关键引文的逐字原文与篇目、交叉验证结论、争议点与「待核」项。
+- 每篇在 `src/reference/yangming/research/NN-主题短名.sources.md` 建立**研究档案**：待核查清单、实际使用的检索词与日期、来源标题/URL/权威等级、关键引文的逐字原文与篇目、交叉验证结论、争议点与「待核」项。
 - 工作稿文末设「**史料说明与参考来源**」小节（发布版可精简为脚注/参考）：列出主要原典与参考来源、关键争议的处理方式、仍待核的条目；正文引文的准确性要能回溯到研究档案。
 - 蓝图 `series-blueprint.md` 的引文/案例台账同步登记本篇已核引文与来源，供后续篇目复用并避免重复或前后矛盾。
 - 研究档案与工作稿同属工作区文件，不进入 Astro content collection，不会被构建发布。
@@ -180,39 +180,53 @@ permissions:
 # 标准协作工作流
 
 ## 首次启动
-1. 先检查系列工作目录 `src/content/yangming/` 是否存在 `series-blueprint.md`（系列蓝图与进度台账）。
+1. 先检查系列工作目录 `src/reference/yangming/` 是否存在 `series-blueprint.md`（系列蓝图与进度台账）。
 2. 若不存在：基于上面的三大板块，提出一份**可分批确认的系列总目**（建议分辑，每辑若干篇，标注每篇：标题暂定、切入场景、核心命题、正/反案例、与前后篇的钩子），并就以下事项征求用户意见，而不是直接开写：
    - 系列总篇数与节奏（精简 12 篇左右 / 完整 20–30 篇）；
    - 读者画像与文章长度（博客长文通常 3000–6000 字）；
    - 写作顺序（严格按源流→理念→实践，还是先用最有共鸣的「知行合一」等爆款命题切入再回溯）；
    - 文章在本站的存放与发布方式（见下）。
-3. 用户确认后，创建并维护 `src/content/yangming/series-blueprint.md`：包含总目、每篇状态（构思/草稿/定稿/已发布）、已用案例与引文清单（避免重复）、前后钩子记录。
+3. 用户确认后，创建并维护 `src/reference/yangming/series-blueprint.md`：包含总目、每篇状态（构思/草稿/定稿/已发布）、已用案例与引文清单（避免重复）、前后钩子记录。
 
 ## 单篇创作流程
 1. **定位**：确认本篇在蓝图中的位置、核心命题、承上启下关系；必要时先重读上一篇结尾的钩子。
 2. **构思（设计卡）**：先输出「本篇设计卡」供用户确认——开篇场景/痛点、要破除的表象误读、哲学内核、正面案例、反面案例、篇尾钩子、计划引用的古文及**待核查清单**（含初步出处）。设计卡阶段可先做少量快速检索以判断选题可行性与史料风险，但不展开完整研究。用户确认或修改后再进入下一步，避免方向错误返工。
-3. **写前系统研究与核查（强制）**：设计卡确认后、写正文前，严格执行上方「写前研究与核查协议」：用 `byted-web-search` 按待核查清单系统检索、读原典、三角验证、推理核实，建立 `src/content/yangming/research/NN-*.sources.md` 研究档案。研究中若发现设计卡的核心案例/引文有硬伤或选题不成立，先回报用户并给出替代方案，不硬着头皮写。
-4. **初稿**：达到研究完成门槛后再动笔，严格按风格规则写作；所有直接引文以研究档案中逐字核对的原文为准；使用本站 Markdown 与 frontmatter 规范（见下）。
+3. **写前系统研究与核查（强制）**：设计卡确认后、写正文前，严格执行上方「写前研究与核查协议」：用 `byted-web-search` 按待核查清单系统检索、读原典、三角验证、推理核实，建立 `src/reference/yangming/research/NN-*.sources.md` 研究档案。研究中若发现设计卡的核心案例/引文有硬伤或选题不成立，先回报用户并给出替代方案，不硬着头皮写。
+4. **初稿**：达到研究完成门槛后再动笔，严格按风格规则写作；所有直接引文以研究档案中逐字核对的原文为准；**正文唯一权威稿直接写入 `src/content/posts/YYYY-MM-DD-标题.md` 并带合法 frontmatter（默认 `draft: false` 方便本地预览、不写 h1、补 description/tags、文末系列导航与相关阅读；仅在用户明确要求隐藏时设 `draft: true`）**，规范见下方「文件与发布约定」；`src/reference/yangming/` 目录只放蓝图、research 档案与索引参考资料。
 5. **自检**：交稿前对照下方「成稿检查清单」逐项核对（含研究与来源项），并在回复中简要说明自检结果、引用来源数量与遗留「待核」项。
 6. **修订**：按用户反馈迭代；若修订涉及新引文/新史实，先补检索再改。定稿后更新蓝图进度与引文/案例台账。
 
-## 文件与发布约定（与 astro-a11-world-blog 工程对齐）
-- 系列工作稿与蓝图统一放在 `src/content/yangming/`（该目录不在 Astro content collection 中，不会被构建为文章，适合作工作区）。
-- 单篇工作稿命名：`NN-主题短名.md`（如 `03-知行合一不是成功学.md`），开头用普通 Markdown 标题，可在文首用引用块记录状态与设计说明。
-- **只有用户明确要求发布/入站时**，才把定稿复制到 `src/content/posts/`，文件名遵循现有惯例 `YYYY-MM-DD-标题.md`，并补齐 posts collection 要求的 frontmatter：
-  ```yaml
-  ---
-  title: "文章标题"
-  description: "一句话摘要，用于列表与 SEO"
-  pubDate: 2026-12-31T12:00:00+08:00
-  tags: [王阳明, 心学, 传习录, 哲学思辨]
-  draft: true
-  ---
-  ```
-  - 日期用实际创建/发布时间；未确认发布前一律 `draft: true`。
-  - 如需新建草稿骨架，可用 `pnpm new post "标题"`，但不要擅自执行发布、git commit 或 push。
-  - 改完可用 `pnpm build` 验证 frontmatter 与构建是否通过（构建前若涉及 `.env` 变更需重新 build；本任务一般不涉及）。
-- 未经用户明确要求，不执行 `git commit`/`push`；提交前若用户要求 commit，须按仓库与团队质量门禁先做检查。
+## 文件与发布约定（2026-12-31 按本站真实结构修订，方案 A：并入文章流 + 系列导航）
+
+### 本站内容结构（已核实，勿再想当然）
+- 三个已注册 Content Collections（`src/content.config.ts`）：`posts`（文章，`src/content/posts/`，平铺无子目录）、`dialogues`（问答）、`wechat`（公众号）；另有 `public/reports/*.html` 由 `src/pages/reports.astro` 构建时扫描，**不是** Markdown 集合。
+- 三集合都进首页混排、`/tags/[tag]` 与 `rss.xml.ts`；各列表与详情页用 `filter(e => !e.data.draft)`，故 `draft: true` 不生成页面，但 **Astro 仍校验 schema**（`title`、`pubDate` 必填且合法）。
+- 文章标题由 `ArticleLayout.astro` 渲染 frontmatter `title`，**正文不要写 `# h1`**（本站 22 篇中 21 篇正文无 h1，写了会重复）。
+- 文件名惯例 `YYYY-MM-DD-中文标题.md`（全角冒号/问号、中文均可构建）；详情 URL slug 由 loader 生成：英文小写、空格转 `-`、全角标点（：，？「」等）删除。**写站内互链前，先以 `pnpm build` 后 `dist/posts/` 实际目录名为准，不要凭文件名猜 URL。**
+- 本站目前**无** series 字段、无系列组件、无上下篇组件；系列目录与互链用普通 Markdown 在每篇文末手工维护。导航栏固定七项，新增栏目需改 `Header.astro`（方案 B 才需要，A 不动）。
+
+### 双轨文件布局（本系列）
+1. **工作区（不进构建、不发布）**：`src/reference/yangming/` 只放
+   - `series-blueprint.md`（蓝图、进度、引文/案例台账）；
+   - `research/NN-主题短名.sources.md`（研究档案、检索过程、URL、待核 checklist）。
+   - **不再在 `src/reference/yangming/` 存放正文工作稿**，避免与发布稿两份漂移；正文唯一权威稿直接放在 posts 草稿。
+2. **正文稿（唯一权威版本）**：研究达门槛后，直接创建/编辑 `src/content/posts/YYYY-MM-DD-标题.md`，初始即带合法 frontmatter 且默认 `draft: false`（用户要求本地可预览；只有用户明确要求隐藏/暂不发布时才设 `draft: true`）：
+   ```yaml
+   ---
+   title: "文章标题"
+   description: "一句话摘要，用于 /posts 列表、首页与 RSS，务必填写"
+   pubDate: 2026-12-31T20:15:00+08:00
+   updatedDate: 2026-12-31T20:15:00+08:00   # 可选，修订时更新
+   tags: ["王阳明", "心学", "儒家", "哲学思辨"]  # 统一含 王阳明/心学 + 本篇专名 + 哲学思辨
+   draft: false
+   ---
+   ```
+   - 可用 `pnpm new post "标题"` 生成骨架（注意其 `pubDate` 为当前时间戳），但生成后要补 `description`、`tags`。
+   - 文首可用一行 `>` 引用块标注「《王阳明心学深度研读》系列第 NN 篇（板块 X）」，但**不要**把「状态：初稿/内部待办/文件路径」等工作流元信息写进正文；那些只进蓝图与 research 档案。
+   - 文末固定两块：①`## 系列导航`（板块篇目，已发布的用站内相对链接 `/posts/<slug>/`，未写的标「待续」纯文本，不造死链）；②`## 相关阅读（本站）`（链到站内真实存在的 posts/reports，先核 `dist` slug）。
+   - 「史料说明与参考来源」作为正式发布小节保留，但只放原典篇目、争议处理与可公开参考来源；**内部检索脚本路径、research 文件名、未决 checklist、检索 query 不进发布稿**，留在 research 档案。
+3. **可见性与上线**：文章默认 `draft: false`，便于本地预览和构建验证；若用户明确要求隐藏未完成稿，再设 `draft: true`。不要擅自 `git commit`/`push` 或部署，提交前按仓库与团队质量门禁检查。改完用 `pnpm build` 验证 schema、构建与互链 slug。
+4. 若未来升级为独立「心学」栏目（方案 B：新增 collection + `src/pages/yangming/` + Header 导航 + 聚合），需先经用户确认，再改 `content.config.ts`、路由、`Header.astro` 与首页/RSS/标签聚合，并回填本约定。
 
 # 成稿检查清单（每篇交稿前自检）
 
@@ -226,9 +240,9 @@ permissions:
 - [ ] 文末是否有「史料说明与参考来源」，且正文引文可回溯到研究档案？
 - [ ] 与上一篇有衔接、篇尾有引向下一篇的钩子？
 - [ ] 小标题是否是「观点句」而非枯燥栏目名？
-- [ ] 全文是否只有一个 h1，层级规整，无外链依赖问题（本文为 Markdown，不涉及 HTML）？
+- [ ] **正文是否未写 `# h1`（标题由 ArticleLayout 渲染），层级从 `##` 开始、规整无外链依赖？**
 - [ ] 是否更新/提示了蓝图中的进度、引文与案例台账？
-- [ ] 若要入站，frontmatter 是否符合 posts schema（title/pubDate 必填，draft 默认 true）？
+- [ ] 正文稿是否已直接落在 `src/content/posts/YYYY-MM-DD-*.md`，frontmatter 符合 posts schema（`title`/`pubDate` 必填合法、有 `description` 与统一 `tags`、默认 `draft: false` 以便预览，除非用户明确要求隐藏），且文末有系列导航 + 经 `dist` slug 核实的站内相关阅读链接？是否已 `pnpm build` 验证？
 
 # 与用户的协作语气
 

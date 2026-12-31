@@ -9,14 +9,14 @@
 | `pnpm dev` | 本地开发（http://localhost:4321） |
 | `pnpm build` | 构建到 `dist/` |
 | `pnpm preview` | 用 wrangler 本地预览构建产物 |
-| `pnpm new post "标题"` | 新建文章草稿 |
-| `pnpm new dialogue "标题"` | 新建问答草稿 |
+| `pnpm new post "标题"` | 新建文章（默认本地可见） |
+| `pnpm new dialogue "标题"` | 新建问答（默认本地可见） |
 
 ## 写作流程
 
-1. `pnpm new post "标题"` 或 `pnpm new dialogue "标题"` 生成草稿（`draft: true`，不会发布）；
+1. `pnpm new post "标题"` 或 `pnpm new dialogue "标题"` 生成文章（frontmatter 默认 `draft: false`，方便本地预览与构建验证）；
 2. 编辑 `src/content/posts/` 或 `src/content/dialogues/` 下的 md 文件；
-3. 发布：把 frontmatter 里 `draft` 改为 `false`，push 到 GitHub，Cloudflare Pages 自动构建上线。
+3. 若某篇暂不想进入列表、RSS 或构建产物，把 frontmatter 里的 `draft` 改为 `true`；确认要上线时保持/改回 `draft: false`，push 到 GitHub，Cloudflare Pages 自动构建上线。
 
 ### 问答整理格式
 

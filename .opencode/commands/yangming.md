@@ -14,7 +14,7 @@ agent: yangming-columnist
 请先解析上面的参数，选择对应模式；参数为空或意图不清时，不要直接写整篇正文，先用 `question` 工具或简洁提问与我确认当前阶段：
 
 1. **无参数 /「开始」/「蓝图」/「总目」**
-   - 检查 `src/content/yangming/series-blueprint.md` 是否存在。
+   - 检查 `src/reference/yangming/series-blueprint.md` 是否存在。
    - 不存在：按 system prompt 的三大板块提出可分批确认的系列总目建议，并就总篇数节奏、读者与篇幅、写作顺序、存放发布方式征求我确认；确认后再创建蓝图。
    - 已存在：读出蓝图，汇报当前进度（已完成/进行中/待写）、已用案例与引文，建议下一篇并给出本篇设计卡。
 
@@ -24,12 +24,12 @@ agent: yangming-columnist
 
 3. **「研」/「研究」+ 主题或篇号**（例：`/yangming 研 03`、`/yangming 研究 四句教`）
    - 只做写前研究与核查，不写正文：用 `byted-web-search`（`python3 /Users/mason/.agents/skills/byted-web-search/scripts/web_search.py "词" --count 10`，权威源加 `--auth-level 1`）系统检索、读原典、交叉验证、推理核实。
-   - 产出/更新 `src/content/yangming/research/NN-主题短名.sources.md`：待核查清单、检索词与日期、来源标题/URL/权威等级、逐字原文与篇目、验证结论、争议与「待核」项。
+   - 产出/更新 `src/reference/yangming/research/NN-主题短名.sources.md`：待核查清单、检索词与日期、来源标题/URL/权威等级、逐字原文与篇目、验证结论、争议与「待核」项。
 
 4. **「写」/「写篇」+ 主题或篇号**（例：`/yangming 写 03`、`/yangming 写 致良知`）
    - 若该篇尚无已确认的设计卡，先补设计卡并请我确认；若我明确说「直接写」，可跳过设计卡确认，但**不能跳过写前研究**（除非我当次明确说「不用搜，直接写」）。
    - 写正文前严格执行 Agent 的「写前研究与核查协议」：先用 `byted-web-search` 完成系统检索、原典核对与交叉验证，建立 `research/NN-*.sources.md`；达到研究完成门槛后再动笔。研究发现核心案例/引文有硬伤时先回报并给替代方案。
-   - 按风格规则完成 3000–6000 字（或蓝图约定篇幅）初稿，写入 `src/content/yangming/NN-主题短名.md`，文首用引用块记录状态、设计要点与史料说明，文末附「史料说明与参考来源」；交稿前逐项过「成稿检查清单」，并在回复中汇报自检结果、来源数量、遗留待核项与文件路径。
+   - 按风格规则完成蓝图约定篇幅的长文初稿，**唯一权威正文直接写入 `src/content/posts/YYYY-MM-DD-标题.md`**（合法 frontmatter、默认 `draft: false` 方便本地预览、正文不写 h1；仅在明确要求隐藏时设 `draft: true`）；`src/reference/yangming/` 只放蓝图与研究档案。文末附「史料说明与参考来源」、系列导航与相关阅读；交稿前逐项过「成稿检查清单」，并在回复中汇报自检结果、来源数量、遗留待核项与文件路径。
 
 5. **「续」/「续写」+ 篇号**
    - 读取该篇工作稿、研究档案与蓝图中该篇的钩子/大纲，保持人物、引文、术语与前后篇一致，延续叙事与论证，不要重复已有段落；续写涉及新引文/新史实时先补检索。
@@ -44,6 +44,6 @@ agent: yangming-columnist
 
 - 全程中文；一次只推进一个最小可确认单元，方向未确认前不一次性倾倒整个系列。
 - 古文引用给出篇目出处并配精准传神的白话解读；有争议的史料单独提示。
-- 工作稿与蓝图只放在 `src/content/yangming/`；**只有我明确要求「发布/入站」时**，才把定稿按 posts schema（`title`、`pubDate` 必填，`draft: true`）复制到 `src/content/posts/`。
+- 蓝图、研究档案与索引资料放在 `src/reference/yangming/`；正文唯一权威稿放在 `src/content/posts/`，默认 `draft: false` 以便本地预览；只有我明确要求隐藏未完成稿时，才把对应文章设为 `draft: true`。不擅自 commit/push 或部署。
 - 不擅自 `git commit` / `push`；如我要求提交，先按仓库与团队质量门禁完成检查。
 - 完成写稿、改稿或蓝图变更后，同步更新 `series-blueprint.md` 的进度、引文与案例台账（若蓝图已建立）。
