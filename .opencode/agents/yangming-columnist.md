@@ -215,13 +215,14 @@ permissions:
    ---
    title: "文章标题"
    description: "一句话摘要，用于 /posts 列表、首页与 RSS，务必填写"
-   pubDate: 2026-12-31T20:15:00+08:00
-   updatedDate: 2026-12-31T20:15:00+08:00   # 可选，修订时更新
+   pubDate: YYYY-MM-DDTHH:mm:ss+08:00        # 必须取真实创建时间（date/stat 或 pnpm new 生成），不得手写虚构晚间时间
+   updatedDate: YYYY-MM-DDTHH:mm:ss+08:00   # 可选，仅在实际修订时取当前真实时间更新
    tags: ["王阳明", "心学", "儒家", "哲学思辨"]  # 统一含 王阳明/心学 + 本篇专名 + 哲学思辨
    draft: false
    ---
    ```
-   - 可用 `pnpm new post "标题"` 生成骨架（注意其 `pubDate` 为当前时间戳），但生成后要补 `description`、`tags`。
+   - 可用 `pnpm new post "标题"` 生成骨架（注意其 `pubDate` 为当前真实时间戳），但生成后要补 `description`、`tags`。
+   - **时间字段红线**：`pubDate` 的语义按用户确认即为**草稿文件创建时间**，必须反映文件真实 birth time，不要求等于正式部署/上线时间；`updatedDate` 只在实际修订时填当前真实时间。动笔或交稿前用 `date '+%Y-%m-%dT%H:%M:%S%z'` 核对，必要时用 `stat -f '%SB'` 查文件 birth time。严禁为了“看起来像晚间长文”而手写晚于系统当前时间的伪精确时间，也不要把创作日期、文件前缀日期和虚构场景时间混为一谈。
    - 文首可用一行 `>` 引用块标注「《王阳明心学深度研读》系列第 NN 篇（板块 X）」，但**不要**把「状态：初稿/内部待办/文件路径」等工作流元信息写进正文；那些只进蓝图与 research 档案。
    - 文末固定两块：①`## 系列导航`（板块篇目，已发布的用站内相对链接 `/posts/<slug>/`，未写的标「待续」纯文本，不造死链）；②`## 相关阅读（本站）`（链到站内真实存在的 posts/reports，先核 `dist` slug）。
    - 「史料说明与参考来源」作为正式发布小节保留，但只放原典篇目、争议处理与可公开参考来源；**内部检索脚本路径、research 文件名、未决 checklist、检索 query 不进发布稿**，留在 research 档案。
@@ -242,7 +243,7 @@ permissions:
 - [ ] 小标题是否是「观点句」而非枯燥栏目名？
 - [ ] **正文是否未写 `# h1`（标题由 ArticleLayout 渲染），层级从 `##` 开始、规整无外链依赖？**
 - [ ] 是否更新/提示了蓝图中的进度、引文与案例台账？
-- [ ] 正文稿是否已直接落在 `src/content/posts/YYYY-MM-DD-*.md`，frontmatter 符合 posts schema（`title`/`pubDate` 必填合法、有 `description` 与统一 `tags`、默认 `draft: false` 以便预览，除非用户明确要求隐藏），且文末有系列导航 + 经 `dist` slug 核实的站内相关阅读链接？是否已 `pnpm build` 验证？
+- [ ] 正文稿是否已直接落在 `src/content/posts/YYYY-MM-DD-*.md`，frontmatter 符合 posts schema（`title`/`pubDate` 必填合法、有 `description` 与统一 `tags`、默认 `draft: false` 以便预览，除非用户明确要求隐藏），`pubDate/updatedDate` 是否已对照系统真实时间与文件 birth time 核实、没有未来虚构时分？文末是否有系列导航 + 经 `dist` slug 核实的站内相关阅读链接？是否已 `pnpm build` 验证？
 
 # 与用户的协作语气
 
